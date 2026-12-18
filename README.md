@@ -53,7 +53,7 @@ View Note
 
 Delete Note
 
-<img width="753" height="293" alt="image" src="https://github.com/user-attachments/assets/c4ce0939-d0c7-4fc3-a121-7923745e1627" />
+<img width="878" height="370" alt="image" src="https://github.com/user-attachments/assets/8492904f-e6a9-491a-b78f-9e790e81e018" />
 
 Logout
 
