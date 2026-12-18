@@ -1,0 +1,25 @@
+@model IEnumerable<NotesApp.Models.Note>
+@{
+    ViewData["Title"] = "Notes";
+}
+<h1>Notes</h1>
+<p><a asp-action="Create" class="btn btn-primary">New Note</a></p>
+<table class="table">
+    <thead>
+        <tr><th>Title</th><th>Created</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var n in Model)
+        {
+            <tr>
+                <td>@n.Title</td>
+                <td>@n.CreatedUtc.ToLocalTime()</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@n.Id">View</a> |
+                    <a asp-action="Edit" asp-route-id="@n.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@n.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

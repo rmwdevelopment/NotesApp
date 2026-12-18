@@ -1,0 +1,33 @@
+@page
+@model NotesApp.Pages.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Notes Dashboard</h1>
+
+<div class="alert alert-info">
+    Total notes: <strong id="noteCount">Loading...</strong>
+</div>
+
+<ul id="recentNotes" class="list-group"></ul>
+
+@section Scripts {
+    <script>
+        async function loadNotes() {
+            try {
+                const res = await fetch('/api/notes');
+
+                if (!res.ok) { throw new Error('Network response was not ok');
+                } const notes = await res.json();
+
+                //Display the post count
+                document.getElementById('noteCount').textContent = notes.length;
+            } catch (err) {
+                console.error(err);
+                document.getElementById('noteCount').textContent = 'Error loading notes.';
+            }
+        }
+        loadNotes();
+    </script>
+}

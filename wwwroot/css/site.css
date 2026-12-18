@@ -1,0 +1,223 @@
+/* Notes App theme I created to make the web app more personal. Also
+    adds some accessibility options */
+@import url('https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&display=swap');
+
+:root {
+    --ink: #191528; /* main text and headings */
+    --night: #110e1b; /* header */
+    --plum: #3c162f; /* table headings, accents */
+    --crimson: #7c162e; /* buttons and links */
+    --crimson-dark: #5c162e; /* hover state */
+    --paper: #f8f3f5; /* page background */
+    --card: #ffffff;
+    --line: #dccbd2; /* borders */
+    --muted: #5e5160;
+    --highlight: #f0b8c8; /* rose accent and focus ring */
+    --danger: #b3261e;
+    --bs-body-bg: var(--paper);
+    --bs-body-color: var(--ink);
+    --bs-link-color: var(--crimson);
+    --bs-link-hover-color: var(--crimson-dark);
+}
+
+html {
+    font-size: 15px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+}
+
+/* Headings */
+h1, h2, h3, .navbar-brand {
+    font-family: Literata, Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+h1 {
+    font-size: 2rem;
+    margin: 1.5rem 0 1rem;
+}
+
+    h1::after { /* highlighter strip under page titles */
+        content: "";
+        display: block;
+        width: 3.5rem;
+        height: 6px;
+        margin-top: .4rem;
+        background: var(--highlight);
+        border-radius: 3px;
+    }
+
+/* Links */
+main a:not(.btn) {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+    main a:not(.btn):hover {
+        background: var(--highlight);
+        color: var(--ink);
+        text-decoration: none;
+    }
+
+/* Header */
+.navbar.bg-white {
+    background-color: var(--night) !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-size: 1.35rem;
+}
+
+.navbar .nav-link, .navbar .nav-link.text-dark {
+    color: #eadfe5 !important;
+    border-radius: 4px;
+    padding: .4rem .8rem;
+}
+
+    .navbar .nav-link:hover {
+        background: var(--highlight);
+        color: var(--ink) !important;
+    }
+
+.navbar-toggler {
+    background: #fff;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--crimson);
+    --bs-btn-border-color: var(--crimson);
+    --bs-btn-hover-bg: var(--crimson-dark);
+    --bs-btn-hover-border-color: var(--crimson-dark);
+    --bs-btn-active-bg: var(--crimson-dark);
+    --bs-btn-active-border-color: var(--crimson-dark);
+}
+
+/* Keyboard focus: always visible */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, .btn:focus-visible {
+    outline: 3px solid var(--highlight) !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--night) !important;
+}
+
+.visually-hidden-focusable:focus {
+    background: var(--highlight);
+    color: var(--ink);
+    padding: .5rem 1rem;
+}
+
+/* Forms */
+label {
+    font-weight: 600;
+    margin-bottom: .25rem;
+}
+
+.form-control {
+    border: 1px solid #a99aa5;
+    border-radius: 6px;
+    background: var(--card);
+}
+
+    .form-control:focus {
+        border-color: var(--crimson);
+    }
+
+.text-danger, .field-validation-error {
+    color: var(--danger) !important;
+    font-weight: 500;
+}
+
+/* Tables (notes list) */
+.table {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    --bs-table-bg: var(--card);
+}
+
+    .table th {
+        color: var(--plum);
+        background: #efe3e8;
+        font-family: Literata, Georgia, serif;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .table td, .table th {
+        padding: .75rem 1rem;
+    }
+
+    .table tbody tr:hover td {
+        background: #fbf6f8;
+    }
+
+/* Alerts and dashboard list */
+.alert {
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--crimson);
+    background: var(--card);
+    color: var(--ink);
+}
+
+.alert-danger {
+    border-left-color: var(--danger);
+}
+
+.alert-info {
+    border-left-color: var(--highlight);
+}
+
+.list-group-item {
+    background: var(--card);
+    border-color: var(--line);
+}
+
+/* Images attached to notes */
+main img.img-fluid {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px;
+    background: var(--card);
+    max-width: min(100%, 480px);
+}
+
+/* Footer */
+.footer {
+    border-top: 1px solid var(--line) !important;
+    color: var(--muted) !important;
+    background: var(--paper);
+}
+
+/* Less motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
