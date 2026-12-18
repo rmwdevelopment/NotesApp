@@ -13,8 +13,13 @@ Username: admin | Password: Password123
 2.) Select Download ZIP.
 3.) Extract all contents.
 4.) Right-click on the root folder within File Explorer and select Open in Terminal.
-5.) Type dotnet run.
+5.) Type `dotnet run`
 6.) Open a new tab in your browser and enter localhost:####
+
+# API Endpoint, Health, and Feature Flag
+- API: `GET /api/notes`, `GET /api/notes/{id}`, `POST /api/notes` (login required)
+- Health: `/health`  Request log: `Logs/app.log`
+- Feature flag: `SiteOptions:EnableImageUploads` in appsettings.json (restart after changing)
 
 # Screenshots
 
